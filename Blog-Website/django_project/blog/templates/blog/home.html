@@ -1,0 +1,102 @@
+{% extends 'blog/base.html' %}
+{% block title %}{% if search_query %}Search “{{ search_query }}”{% else %}Discover stories{% endif %} — Fieldnotes{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow"><span class="eyebrow-dot"></span> A publication for curious minds</span>
+    <h1>Ideas worth <em>sharing.</em></h1>
+    <p>Thoughtful stories, practical lessons, and fresh perspectives from people who love what they do.</p>
+    <a class="button button-light" href="{% if user.is_authenticated %}{% url 'post-create' %}{% else %}{% url 'register' %}{% endif %}">
+      Share your perspective <span aria-hidden="true">→</span>
+    </a>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="hero-sun"></div><div class="hero-plant"><i></i><i></i><i></i><i></i></div>
+    <span class="hero-note">make<br>something<br>matter.</span>
+  </div>
+</section>
+
+{% if not search_query %}
+  {% if featured_post %}
+    <section class="featured-story">
+      <div class="featured-copy">
+        <span class="eyebrow eyebrow-muted">Featured story</span>
+        <h2><a href="{{ featured_post.get_absolute_url }}">{{ featured_post.title }}</a></h2>
+        <p>{{ featured_post.content|striptags|truncatewords:34 }}</p>
+        <a class="button button-primary" href="{{ featured_post.get_absolute_url }}">Read the story <span aria-hidden="true">→</span></a>
+      </div>
+      {% if featured_post.cover_image %}
+        <a class="featured-image" href="{{ featured_post.get_absolute_url }}"><img src="{{ featured_post.cover_image.url }}" alt=""></a>
+      {% endif %}
+    </section>
+  {% endif %}
+  {% if editor_picks %}
+    <section class="editor-picks">
+      <div class="section-heading"><div><span class="eyebrow eyebrow-muted">Handpicked by our editors</span><h2>Worth your time</h2></div></div>
+      <div class="editor-pick-grid">
+        {% for post in editor_picks %}
+          <article class="editor-pick-card">
+            <span class="editor-pick-number">0{{ forloop.counter }}</span>
+            <h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+            <p>By <a href="{% url 'user-posts' post.author.username %}">{{ post.author.get_full_name|default:post.author.username }}</a></p>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+  {% if popular_posts %}
+    <section class="popular-stories">
+      <div class="section-heading"><div><span class="eyebrow eyebrow-muted">Reader favorites</span><h2>Popular this week</h2></div></div>
+      <div class="popular-story-list">
+        {% for post in popular_posts %}
+          <a class="popular-story" href="{{ post.get_absolute_url }}"><span>{{ forloop.counter|stringformat:"02d" }}</span><strong>{{ post.title }}</strong><small>{{ post.reading_minutes }} min read</small></a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+{% endif %}
+
+<section class="discovery-section">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow eyebrow-muted">The latest thinking</span>
+      <h2>{% if search_query %}Search results{% else %}Stories to stay curious{% endif %}</h2>
+      {% if search_query %}<p class="results-caption">Showing results for <strong>“{{ search_query }}”</strong></p>{% endif %}
+    </div>
+    <span class="section-count">{{ page_obj.paginator.count }} {% if page_obj.paginator.count == 1 %}story{% else %}stories{% endif %}</span>
+  </div>
+
+  {% if topic_tags %}
+  <nav class="topic-strip" aria-label="Browse topics">
+    <a class="topic-chip {% if not active_topic %}topic-chip-active{% endif %}" href="{% url 'blog-home' %}">Everything</a>
+    {% for tag in topic_tags %}
+      <a class="topic-chip {% if active_topic.pk == tag.pk %}topic-chip-active{% endif %}" href="{% url 'topic-posts' tag.slug %}">{{ tag.name }}</a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+
+  {% if posts %}
+    <div class="story-grid">
+      {% for post in posts %}
+        {% include 'blog/includes/post_card.html' with post=post %}
+      {% endfor %}
+    </div>
+    {% include 'blog/includes/pagination.html' %}
+  {% else %}
+    <div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">✳</span>
+      <h3>{% if search_query %}No stories found{% else %}The first story is waiting{% endif %}</h3>
+      <p>{% if search_query %}Try a different search, or explore a topic above.{% else %}Be the person who starts the conversation.{% endif %}</p>
+      {% if not search_query %}<a class="button button-primary" href="{% if user.is_authenticated %}{% url 'post-create' %}{% else %}{% url 'register' %}{% endif %}">Write the first story</a>{% endif %}
+    </div>
+  {% endif %}
+</section>
+
+{% if not search_query %}
+  <section class="newsletter-callout">
+    <div><span class="eyebrow eyebrow-muted">A little inspiration, occasionally</span><h2>Make room for good ideas.</h2><p>Sign up for the Fieldnotes newsletter. No noise, just thoughtful stories.</p></div>
+    <a class="button button-primary" href="{% url 'newsletter' %}">Get Fieldnotes <span aria-hidden="true">→</span></a>
+  </section>
+{% endif %}
+{% endblock %}

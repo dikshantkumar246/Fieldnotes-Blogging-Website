@@ -1,0 +1,308 @@
+@media (max-width: 980px) {
+  .header-inner {
+    gap: 18px;
+  }
+
+  .primary-nav {
+    gap: 17px;
+  }
+
+  .header-actions {
+    gap: 12px;
+  }
+
+  .header-search {
+    width: 155px;
+  }
+
+  .hero {
+    padding-inline: 7%;
+  }
+
+  .story-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .site-main,
+  .header-inner,
+  .footer-inner {
+    width: min(100% - 32px, var(--content-width));
+  }
+
+  .header-inner {
+    min-height: 68px;
+    flex-wrap: wrap;
+  }
+
+  .menu-toggle {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    order: 2;
+    place-content: center;
+    gap: 5px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--surface);
+    cursor: pointer;
+  }
+
+  .menu-toggle[aria-expanded="true"] {
+    border-color: #b7cbbb;
+    background: var(--green-soft);
+  }
+
+  .menu-toggle > span:not(.sr-only) {
+    display: block;
+    width: 16px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--ink);
+  }
+
+  .primary-nav {
+    position: absolute;
+    top: 68px;
+    right: 0;
+    left: 0;
+    display: none;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 16px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .primary-nav.nav-open {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .primary-nav a {
+    padding: 11px 8px;
+  }
+
+  .header-actions {
+    order: 3;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 9px;
+    padding-bottom: 12px;
+  }
+
+  .site-header:not(.header-menu-open) .header-actions {
+    display: none;
+  }
+
+  .header-search {
+    width: auto;
+    min-width: 120px;
+    flex: 1 1 120px;
+  }
+
+  .sign-in,
+  .logout-form {
+    margin-left: 0;
+  }
+
+  .hero {
+    min-height: 360px;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 20px;
+    padding: 40px 30px;
+  }
+
+  .hero-art {
+    position: absolute;
+    right: 12%;
+    width: 170px;
+    opacity: 0.44;
+    pointer-events: none;
+  }
+
+  .hero-copy {
+    max-width: 470px;
+  }
+
+  .hero-copy > p {
+    max-width: 380px;
+  }
+
+  .discovery-section {
+    padding-top: 54px;
+  }
+
+  .story-grid {
+    gap: 13px;
+  }
+
+  .story-card {
+    min-height: 270px;
+    padding: 17px;
+  }
+
+  .reading-time {
+    display: none;
+  }
+
+  .about-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-page {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding-top: 35px;
+  }
+
+  .profile-summary img {
+    width: 104px;
+    height: 104px;
+  }
+}
+
+@media (max-width: 520px) {
+  .story-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .story-card {
+    min-height: 0;
+    padding: 21px;
+  }
+
+  .reading-time {
+    display: inline;
+  }
+
+  .theme-toggle-label {
+    display: none;
+  }
+
+  .theme-toggle {
+    width: 38px;
+    flex: 0 0 38px;
+    padding: 0;
+  }
+
+  .hero {
+    min-height: 360px;
+    padding: 32px 24px;
+    border-radius: 19px;
+  }
+
+  .hero h1 {
+    font-size: 52px;
+  }
+
+  .hero-copy > p {
+    font-size: 14px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+  }
+
+  .section-count {
+    padding-top: 8px;
+    white-space: nowrap;
+  }
+
+  .article-shell {
+    margin-top: 26px;
+  }
+
+  .article-header {
+    padding: 28px 0 23px;
+  }
+
+  .article-body {
+    padding-block: 27px;
+  }
+
+  .article-reading {
+    display: none;
+  }
+
+  .article-actions {
+    align-items: flex-start;
+  }
+
+  .owner-actions {
+    gap: 10px;
+  }
+
+  .comment-form,
+  .comment-signin,
+  .editor-form {
+    padding: 17px;
+  }
+
+  .comment-form-footer,
+  .comment-signin,
+  .editor-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .editor-footer .button {
+    width: 100%;
+  }
+
+  .author-profile-large {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .author-profile-large > img {
+    width: 64px;
+    height: 64px;
+    flex-basis: 64px;
+  }
+
+  .author-profile-large h1 {
+    font-size: 28px;
+  }
+
+  .about-hero {
+    padding: 54px 0 34px;
+  }
+
+  .about-cta,
+  .confirmation-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .confirmation-card {
+    margin: 55px auto;
+    padding: 30px 20px;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .footer-links {
+    grid-column: auto;
+    grid-row: auto;
+    gap: 18px;
+    padding-top: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

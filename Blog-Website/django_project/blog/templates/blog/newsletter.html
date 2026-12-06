@@ -1,0 +1,18 @@
+{% extends 'blog/base.html' %}
+{% block title %}The Fieldnotes newsletter{% endblock %}
+{% block meta_description %}Get occasional thoughtful stories and ideas from Fieldnotes.{% endblock %}
+{% block content %}
+<section class="newsletter-page">
+  <span class="eyebrow eyebrow-muted">A thoughtful note, now and then</span>
+  <h1>Make room for <em>good ideas.</em></h1>
+  <p>Get a handpicked collection of stories, practical lessons, and fresh perspectives from Fieldnotes. We’ll only email you after you confirm your address.</p>
+  <form class="newsletter-form" method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="form-field"><label for="{{ form.email.id_for_label }}">Email address</label>{{ form.email }}{{ form.email.errors }}</div>
+    <div class="form-field consent-field">{{ form.consent }}<label for="{{ form.consent.id_for_label }}">{{ form.consent.label }}</label>{{ form.consent.errors }}</div>
+    <button class="button button-primary" type="submit">Subscribe to Fieldnotes</button>
+  </form>
+  <p class="newsletter-privacy">You can unsubscribe at any time. We don’t share subscriber addresses.</p>
+</section>
+{% endblock %}

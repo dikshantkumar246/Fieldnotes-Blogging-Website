@@ -1,0 +1,200 @@
+.form-control,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="file"],
+textarea,
+select {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  color: var(--ink);
+  line-height: 1.5;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.form-control:hover,
+input:hover,
+textarea:hover,
+select:hover {
+  border-color: #b6c8bc;
+}
+
+.form-control:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #8eb3a1;
+  outline: 0;
+  box-shadow: 0 0 0 4px rgb(36 88 71 / 12%);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.78;
+}
+
+input[type="file"] {
+  padding: 8px;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background: #dcebdc;
+}
+
+input[type="file"]::file-selector-button {
+  min-height: 28px;
+  margin-right: 10px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--green-soft);
+  color: var(--green-deep);
+  cursor: pointer;
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+label,
+.form-label {
+  display: inline-block;
+  margin-bottom: 7px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.mb-3 {
+  margin-bottom: 20px;
+}
+
+.form-text,
+.helptext,
+.text-muted {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.invalid-feedback,
+.errorlist {
+  display: block;
+  margin-top: 6px;
+  padding-left: 0;
+  color: var(--danger);
+  font-size: 12px;
+  list-style: none;
+}
+
+.is-invalid,
+.was-validated .form-control:invalid {
+  border-color: var(--danger);
+}
+
+.form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 8px 0;
+}
+
+.form-check input,
+input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  accent-color: var(--green);
+}
+
+.form-check-label {
+  margin: 0;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.helptext,
+.form-text {
+  display: block;
+  margin-top: 6px;
+}
+
+.auth-form > p:last-child {
+  margin: 12px 0 0;
+}
+
+.checkboxselectmultiple {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 10px 0;
+}
+
+.confirmation-actions .button {
+  min-width: 120px;
+}
+
+.auth-shell > header {
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.auth-shell > header p,
+.auth-switch {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.auth-switch {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.auth-switch a {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.auth-form .button {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.status-card {
+  width: min(520px, 100%);
+  margin: 76px auto;
+  padding: 38px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  text-align: center;
+}
+
+.status-card .eyebrow {
+  justify-content: center;
+}
+
+.status-card h1 {
+  margin: 8px 0;
+  font-family: var(--font-display);
+  font-size: 32px;
+}
+
+.status-card p {
+  margin-bottom: 20px;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.status-card a:not(.button) {
+  color: var(--green);
+  font-weight: 700;
+}

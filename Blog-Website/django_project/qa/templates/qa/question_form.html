@@ -1,0 +1,17 @@
+{% extends 'blog/base.html' %}
+{% load crispy_forms_tags static %}
+{% block title %}Ask a question — Fieldnotes{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'qa/css/qa.css' %}">{% endblock %}
+{% block content %}
+<section class="qa-shell qa-form-shell">
+  <a class="back-link" href="{% url 'qa:question-list' %}">← All questions</a>
+  <header class="qa-heading">
+    <div><span class="eyebrow eyebrow-muted">Start a conversation</span><h1>Ask a question</h1><p>Share enough context to help the community give a useful answer.</p></div>
+  </header>
+  <form method="post" class="editor-form qa-form">
+    {% csrf_token %}
+    {{ form|crispy }}
+    <div class="qa-form-footer"><span>Your question will be visible to the community.</span><button class="button button-primary" type="submit">Publish question <span aria-hidden="true">→</span></button></div>
+  </form>
+</section>
+{% endblock %}

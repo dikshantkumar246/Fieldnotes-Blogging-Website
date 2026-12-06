@@ -1,0 +1,21 @@
+{% extends 'blog/base.html' %}
+{% block title %}Authors you follow — Fieldnotes{% endblock %}
+{% block content %}
+<section class="followed-page">
+  <header class="collection-header"><span class="eyebrow eyebrow-muted">Your community</span><h1>Authors you follow</h1><p>Discover new stories from writers you enjoy.</p></header>
+  <div class="author-grid">
+    {% for author in authors %}
+      <article class="author-card">
+        <a class="author-card-avatar" href="{% url 'user-posts' author.username %}"><img src="{{ author.profile.image.url }}" alt=""></a>
+        <h2><a href="{% url 'user-posts' author.username %}">{{ author.get_full_name|default:author.username }}</a></h2>
+        {% if author.profile.bio %}<p>{{ author.profile.bio }}</p>{% endif %}
+        <small>{{ author.article_count }} stories · {{ author.follower_count }} followers</small>
+        <form method="post" action="{% url 'author-follow' author.username %}">{% csrf_token %}<button class="text-button" type="submit">Unfollow</button></form>
+      </article>
+    {% empty %}
+      <div class="empty-state"><span class="empty-icon" aria-hidden="true">✳</span><h3>Your reading community is waiting</h3><p>Visit a writer’s profile and follow them to keep up with their work.</p><a class="button button-primary" href="{% url 'blog-home' %}">Discover writers</a></div>
+    {% endfor %}
+  </div>
+  {% include 'blog/includes/pagination.html' %}
+</section>
+{% endblock %}

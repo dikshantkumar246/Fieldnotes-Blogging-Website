@@ -1,0 +1,14 @@
+{% extends 'blog/base.html' %}
+{% block content %}
+    <section class="about-hero">
+        <span class="eyebrow eyebrow-muted">The story behind the stories</span>
+        <h1>A little more <em>human.</em></h1>
+        <p>Fieldnotes is a home for the ideas, experiences, and practical wisdom we collect along the way.</p>
+    </section>
+    <section class="about-columns">
+        <article><span class="about-number">01</span><h2>Make room for good ideas</h2><p>We believe a useful lesson, an honest reflection, or a fresh point of view can make someone’s day a little clearer.</p></article>
+        <article><span class="about-number">02</span><h2>Write like a person</h2><p>Our community is built on thoughtful, generous writing—not noise. Share what you know and stay curious about what others know.</p></article>
+        <article><span class="about-number">03</span><h2>Find your next perspective</h2><p>Explore topics, meet the writers behind each story, save a piece for later, and join the conversation.</p></article>
+    </section>
+    <div class="about-cta"><p>Have an idea worth sharing?</p><a class="button button-primary" href="{% if user.is_authenticated %}{% url 'post-create' %}{% else %}{% url 'register' %}{% endif %}">Write your first story <span aria-hidden="true">→</span></a></div>
+{% endblock content %}

@@ -1,0 +1,16 @@
+{% extends 'blog/base.html' %}
+{% block title %}Choose sign in — Fieldnotes{% endblock %}
+{% block content %}
+<section class="auth-shell">
+  <header>
+    <span class="eyebrow eyebrow-muted">Welcome to Fieldnotes</span>
+    <h1>How would you like to sign in?</h1>
+    <p>Choose the account type you want to use.</p>
+  </header>
+  <div class="auth-form">
+    <a class="button button-primary" href="{% url 'user-login' %}">Sign in as a user</a>
+    <a class="button button-secondary" href="{% url 'admin:login' %}?next={% url 'admin:index' %}">Sign in as an admin</a>
+  </div>
+  <p class="auth-switch">New to Fieldnotes? <a href="{% url 'register' %}">Create an account</a></p>
+</section>
+{% endblock %}

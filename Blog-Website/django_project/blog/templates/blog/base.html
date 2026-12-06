@@ -1,0 +1,103 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf7">
+  <meta name="description" content="{% block meta_description %}Ideas, useful guides, and thoughtful stories from the community.{% endblock %}">
+  <title>{% block title %}Fieldnotes — ideas worth sharing{% endblock %}</title>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('fieldnotes-theme');
+      const systemTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = ['light', 'dark'].includes(savedTheme) ? savedTheme : systemTheme;
+    } catch (error) {
+      console.warn('Unable to load the saved color theme.', error);
+    }
+  </script>
+  <link rel="icon" href="{% static 'blog/images/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'blog/css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'blog/css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'blog/css/layout.css' %}">
+  <link rel="stylesheet" href="{% static 'blog/css/components.css' %}">
+  <link rel="stylesheet" href="{% static 'blog/css/forms.css' %}">
+  <link rel="stylesheet" href="{% static 'blog/css/themes.css' %}">
+  <link rel="stylesheet" href="{% static 'blog/css/pages.css' %}">
+  <link rel="stylesheet" href="{% static 'blog/css/features.css' %}">
+  <link rel="stylesheet" href="{% static 'blog/css/responsive.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{% url 'blog-home' %}" aria-label="Fieldnotes home">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span>fieldnotes<span class="brand-period">.</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="sr-only">Toggle navigation</span>
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation">
+        <a href="{% url 'blog-home' %}">Discover</a>
+        <a href="{% url 'qa:question-list' %}">Questions</a>
+        <a href="{% url 'blog-about' %}">About</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'author-dashboard' %}">Dashboard</a>
+          <a href="{% url 'bookmarks' %}">Reading list</a>
+          <a href="{% url 'followed-authors' %}">Following</a>
+          <a href="{% url 'profile' %}">Profile</a>
+        {% endif %}
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Toggle color theme">
+          <svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.4 8.4 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"></path></svg>
+          <svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+          <span class="theme-toggle-label">Theme</span>
+        </button>
+        <form class="header-search" action="{% url 'blog-home' %}" method="get" role="search">
+          <label class="sr-only" for="header-search">Search stories</label>
+          <input id="header-search" type="search" name="q" placeholder="Search stories" value="{{ search_query|default:'' }}">
+          <button type="submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+          </button>
+        </form>
+        {% if user.is_authenticated %}
+          <a class="button button-primary button-small" href="{% url 'post-create' %}">Write a story <span aria-hidden="true">↗</span></a>
+          <form method="post" action="{% url 'logout' %}" class="logout-form">
+            {% csrf_token %}
+            <button type="submit" class="text-button">Log out</button>
+          </form>
+        {% else %}
+          <a class="text-button sign-in" href="{% url 'login' %}">Sign in</a>
+          <a class="button button-primary button-small" href="{% url 'register' %}">Join Fieldnotes</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    {% if messages %}
+      <div class="message-stack" aria-live="polite">
+        {% for message in messages %}
+          <div class="message message-{{ message.tags|default:'info' }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand brand-footer" href="{% url 'blog-home' %}"><span class="brand-mark" aria-hidden="true">F</span><span>fieldnotes<span class="brand-period">.</span></span></a>
+      <p>Good ideas grow when they’re shared.</p>
+      <div class="footer-links"><a href="{% url 'blog-about' %}">About</a><a href="{% url 'blog-home' %}">Explore stories</a><a href="{% url 'newsletter' %}">Newsletter</a></div>
+      <small>© {% now "Y" %} Fieldnotes. Made for curious minds.</small>
+    </div>
+  </footer>
+  <script src="{% static 'blog/js/site.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

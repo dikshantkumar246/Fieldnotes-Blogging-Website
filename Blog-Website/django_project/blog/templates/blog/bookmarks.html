@@ -1,0 +1,17 @@
+{% extends 'blog/base.html' %}
+{% block title %}Your reading list — Fieldnotes{% endblock %}
+{% block content %}
+<section class="collection-header">
+  <span class="eyebrow eyebrow-muted">For a quieter moment</span>
+  <h1 class="collection-title">Your reading list</h1>
+  <p>Stories you’ve saved for later.</p>
+</section>
+{% if posts %}
+  <div class="story-grid story-grid-collection">
+    {% for post in posts %}{% include 'blog/includes/post_card.html' with post=post %}{% endfor %}
+  </div>
+  {% include 'blog/includes/pagination.html' %}
+{% else %}
+  <div class="empty-state"><span class="empty-icon" aria-hidden="true">⌑</span><h3>Your list is ready when you are</h3><p>Save a story to keep it close for later.</p><a class="button button-primary" href="{% url 'blog-home' %}">Explore stories</a></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'blog/base.html' %}
+{% load crispy_forms_tags %}
+{% block title %}Sign in — Fieldnotes{% endblock %}
+{% block content %}
+<section class="auth-shell">
+  <header><span class="eyebrow eyebrow-muted">Welcome back</span><h1>Good to see you.</h1><p>Sign in to pick up where you left off.</p></header>
+  <form method="post" class="auth-form">
+    {% csrf_token %}
+    {{ form|crispy }}
+    <button class="button button-primary" type="submit">Sign in</button>
+    <p class="auth-switch"><a href="{% url 'password_reset' %}">Forgot your password?</a></p>
+  </form>
+  <p class="auth-switch">New to Fieldnotes? <a href="{% url 'register' %}">Create an account</a></p>
+</section>
+{% endblock %}

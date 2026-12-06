@@ -1,0 +1,33 @@
+{% extends 'blog/base.html' %}
+{% block title %}Writer dashboard — Fieldnotes{% endblock %}
+{% block content %}
+<section class="dashboard-page">
+  <header class="dashboard-header">
+    <div><span class="eyebrow eyebrow-muted">Your publishing desk</span><h1>Writer dashboard</h1><p>Track your stories and see how readers are engaging with your work.</p></div>
+    <a class="button button-primary" href="{% url 'post-create' %}">＋ Write a story</a>
+  </header>
+  <div class="dashboard-stats">
+    <article><span>Published stories</span><strong>{{ published_count }}</strong></article>
+    <article><span>Drafts</span><strong>{{ draft_count }}</strong></article>
+    <article><span>All-time reads</span><strong>{{ total_reads }}</strong></article>
+    <article><span>Followers</span><strong>{{ follower_count }}</strong></article>
+  </div>
+  <section class="dashboard-stories">
+    <div class="section-heading"><div><span class="eyebrow eyebrow-muted">Everything you’ve written</span><h2>Your stories</h2></div></div>
+    {% for post in posts %}
+      <article class="dashboard-story">
+        <div class="dashboard-story-main">
+          <span class="status-pill status-{{ post.status }}">{{ post.get_status_display }}</span>
+          <h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+          <p>Updated {{ post.updated_at|date:"M j, Y" }}{% if post.published_at %} · Published {{ post.published_at|date:"M j, Y" }}{% endif %}</p>
+        </div>
+        <div class="dashboard-story-metrics"><span>{{ post.read_count }} reads</span><span>{{ post.approved_comment_count }} approved notes</span></div>
+        <a class="text-button" href="{% url 'post-update' post.pk %}">Edit</a>
+      </article>
+    {% empty %}
+      <div class="empty-state"><h3>Your next story starts here</h3><p>Create a draft, polish it, then publish when you’re ready.</p><a class="button button-primary" href="{% url 'post-create' %}">Write a story</a></div>
+    {% endfor %}
+    {% include 'blog/includes/pagination.html' %}
+  </section>
+</section>
+{% endblock %}

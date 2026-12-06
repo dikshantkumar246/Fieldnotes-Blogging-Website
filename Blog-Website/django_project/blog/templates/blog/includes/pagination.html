@@ -1,0 +1,15 @@
+{% if is_paginated %}
+<nav class="pagination" aria-label="Story pages">
+  {% if page_obj.has_previous %}
+    <a class="pagination-link" href="?{% if search_query %}q={{ search_query|urlencode }}&amp;{% endif %}page={{ page_obj.previous_page_number }}" rel="prev">← Newer</a>
+  {% else %}
+    <span class="pagination-link pagination-disabled">← Newer</span>
+  {% endif %}
+  <span class="pagination-status">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}
+    <a class="pagination-link" href="?{% if search_query %}q={{ search_query|urlencode }}&amp;{% endif %}page={{ page_obj.next_page_number }}" rel="next">Older →</a>
+  {% else %}
+    <span class="pagination-link pagination-disabled">Older →</span>
+  {% endif %}
+</nav>
+{% endif %}

@@ -1,0 +1,11 @@
+asgiref==3.13.0
+crispy-bootstrap5==2026.9
+Django==5.2.18
+dj-database-url==3.1.2
+django-crispy-forms==2.7
+gunicorn==26.2.0; sys_platform != "win32"
+Pillow==13.0.0
+psycopg2==2.9.13
+sqlparse==0.6.0
+tzdata==2026.6
+whitenoise==6.12.0

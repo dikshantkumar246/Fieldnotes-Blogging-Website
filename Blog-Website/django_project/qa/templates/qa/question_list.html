@@ -1,0 +1,62 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+{% block title %}Questions — Fieldnotes{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'qa/css/qa.css' %}">{% endblock %}
+{% block content %}
+<section class="qa-shell">
+  <header class="qa-heading">
+    <div>
+      <span class="eyebrow eyebrow-muted">Ask, learn, share</span>
+      <h1>Questions worth exploring</h1>
+      <p>Get thoughtful answers from people who know their craft.</p>
+    </div>
+    {% if user.is_authenticated %}
+      <a class="button button-primary" href="{% url 'qa:question-create' %}">Ask a question <span aria-hidden="true">→</span></a>
+    {% else %}
+      <a class="button button-primary" href="{% url 'login' %}?next={% url 'qa:question-create' %}">Ask a question <span aria-hidden="true">→</span></a>
+    {% endif %}
+  </header>
+
+  {% if questions %}
+    <div class="qa-question-list">
+      {% for question in questions %}
+        <article class="qa-question-card">
+          <div class="qa-question-meta">
+            <span>Asked by {{ question.author.get_full_name|default:question.author.username }}</span>
+            <span>{{ question.created_at|date:"M j, Y" }}</span>
+            {% if question.is_closed %}<span class="qa-closed-label">Closed</span>{% endif %}
+          </div>
+          <h2><a href="{{ question.get_absolute_url }}">{{ question.title }}</a></h2>
+          <p>{{ question.details|truncatewords:35 }}</p>
+          <div class="qa-question-footer">
+            <div class="qa-topic-list">
+              {% for topic in question.topics.all %}
+                <span class="qa-topic">{{ topic.name }}</span>
+              {% endfor %}
+            </div>
+            <a href="{{ question.get_absolute_url }}#answers">
+              {{ question.answer_count }} {% if question.answer_count == 1 %}answer{% else %}answers{% endif %}
+            </a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+    {% if is_paginated %}
+      <nav class="qa-pagination" aria-label="Question pages">
+        {% if page_obj.has_previous %}<a class="button button-secondary" href="?page={{ page_obj.previous_page_number }}">← Newer</a>{% endif %}
+        <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}<a class="button button-secondary" href="?page={{ page_obj.next_page_number }}">Older →</a>{% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="empty-state qa-empty-state">
+      <span class="empty-icon" aria-hidden="true">✳</span>
+      <h2>No questions yet</h2>
+      <p>Start the conversation with a question for the community.</p>
+      {% if user.is_authenticated %}
+        <a class="button button-primary" href="{% url 'qa:question-create' %}">Ask the first question</a>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

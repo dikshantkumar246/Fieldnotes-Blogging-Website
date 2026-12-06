@@ -1,0 +1,33 @@
+{% extends 'blog/base.html' %}
+{% block title %}Stories by {{ profile_author.username }} — Fieldnotes{% endblock %}
+{% block content %}
+<section class="collection-header">
+  <a class="back-link" href="{% url 'blog-home' %}">← Discover stories</a>
+  <div class="author-profile-large">
+    <img src="{{ profile_author.profile.image.url }}" alt="{{ profile_author.username }}'s profile picture">
+    <div>
+      <span class="eyebrow eyebrow-muted">Writer profile</span>
+      <h1>{{ profile_author.get_full_name|default:profile_author.username }}</h1>
+      {% if profile_author.profile.specialization %}<span class="writer-specialty">{{ profile_author.profile.specialization }}</span>{% endif %}
+      {% if profile_author.profile.organization %}<p class="writer-organization">{{ profile_author.profile.organization }}</p>{% endif %}
+      <p>{{ profile_author.article_count }} published {% if profile_author.article_count == 1 %}story{% else %}stories{% endif %} · {{ profile_author.follower_count }} followers</p>
+      {% if profile_author.profile.bio %}<p>{{ profile_author.profile.bio }}</p>{% endif %}
+      {% if profile_author.profile.website %}<a href="{{ profile_author.profile.website }}" rel="me noopener noreferrer" target="_blank">Visit website ↗</a>{% endif %}
+    </div>
+  </div>
+  {% if user.is_authenticated and user != profile_author %}
+    <form class="follow-profile-form" method="post" action="{% url 'author-follow' profile_author.username %}">
+      {% csrf_token %}
+      <button class="button button-primary" type="submit">{% if is_following %}Following · Unfollow{% else %}＋ Follow author{% endif %}</button>
+    </form>
+  {% endif %}
+</section>
+{% if posts %}
+  <div class="story-grid story-grid-collection">
+    {% for post in posts %}{% include 'blog/includes/post_card.html' with post=post %}{% endfor %}
+  </div>
+  {% include 'blog/includes/pagination.html' %}
+{% else %}
+  <div class="empty-state"><span class="empty-icon" aria-hidden="true">✳</span><h3>No stories published yet</h3><p>Check back soon for something new.</p></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'blog/base.html' %}
+{% load crispy_forms_tags %}
+{% block title %}{% if object %}Edit story{% else %}Write a story{% endif %} — Fieldnotes{% endblock %}
+{% block content %}
+<section class="editor-shell">
+  <a class="back-link" href="{% if object %}{% url 'post-detail' object.pk %}{% else %}{% url 'blog-home' %}{% endif %}">← Leave editor</a>
+  <header class="editor-heading"><span class="eyebrow eyebrow-muted">Your next idea starts here</span><h1>{% if object %}Refine your story{% else %}Write a story{% endif %}</h1><p>Clear writing begins with a clear thought. Take your time.</p></header>
+  <form method="post" enctype="multipart/form-data" class="editor-form" id="story-form">
+    {% csrf_token %}
+    {{ form|crispy }}
+    <div class="editor-footer"><span>Choose Draft to keep your story private, or Published to share it.</span><button class="button button-primary" type="submit">Save story <span aria-hidden="true">→</span></button></div>
+  </form>
+</section>
+{% endblock content %}

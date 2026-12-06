@@ -1,0 +1,104 @@
+{% extends 'blog/base.html' %}
+{% block title %}{{ object.title }} — Fieldnotes{% endblock %}
+{% block meta_description %}{{ object.content|striptags|truncatewords:28 }}{% endblock %}
+{% block extra_head %}
+<link rel="canonical" href="{{ canonical_url }}">
+<meta name="robots" content="{% if object.is_published %}index,follow{% else %}noindex,nofollow{% endif %}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{ object.title }}">
+<meta property="og:description" content="{{ object.content|striptags|truncatewords:28 }}">
+<meta property="article:published_time" content="{{ object.published_at|default:object.date_posted|date:'c' }}">
+{% if object.cover_image %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ object.cover_image.url }}">{% endif %}
+{{ article_schema|json_script:"article-structured-data" }}
+{% endblock %}
+{% block content %}
+<article class="article-shell">
+  {% if not object.is_published %}<div class="draft-notice">Draft preview — only you can see this story. <a href="{% url 'post-update' object.pk %}">Edit draft</a></div>{% endif %}
+  <div class="article-topline">
+    <a class="back-link" href="{% url 'blog-home' %}">← Back to stories</a>
+    <div class="reading-tools">
+      <span>{{ object.reading_minutes }} min read</span>
+      <span class="reading-tools-divider" aria-hidden="true"></span>
+      <span class="font-size-label">Text</span>
+      <button class="font-size-button" type="button" data-font-adjust="-1" aria-label="Decrease article text size">A−</button>
+      <button class="font-size-button" type="button" data-font-adjust="1" aria-label="Increase article text size">A+</button>
+    </div>
+  </div>
+  <header class="article-header">
+    {% if object.tags.all %}<div class="story-tags article-tags">{% for tag in object.tags.all %}<a class="tag-label" href="{% url 'topic-posts' tag.slug %}">{{ tag.name }}</a>{% endfor %}</div>{% endif %}
+    <h1>{{ object.title }}</h1>
+    <div class="article-author">
+      <a class="author-avatar author-avatar-large" href="{% url 'user-posts' object.author.username %}"><img src="{{ object.author.profile.image.url }}" alt=""></a>
+      <div class="story-byline">
+        <a href="{% url 'user-posts' object.author.username %}">{{ object.author.get_full_name|default:object.author.username }}</a>
+        {% if object.author.profile.specialization %}<span class="writer-specialty">{{ object.author.profile.specialization }}</span>{% endif %}
+        {% if object.author.profile.organization %}<span class="writer-organization">{{ object.author.profile.organization }}</span>{% endif %}
+        <time datetime="{{ object.date_posted|date:'c' }}">{{ object.date_posted|date:"F j, Y" }}</time>
+      </div>
+      <span class="article-reading">{{ object.reading_minutes }} min read</span>
+    </div>
+  </header>
+
+  {% if object.cover_image %}<figure class="article-cover"><img src="{{ object.cover_image.url }}" alt=""></figure>{% endif %}
+  <div class="article-body">{{ object.content|linebreaks }}</div>
+  <div class="article-actions" id="post-actions">
+    {% if user.is_authenticated %}
+      <form method="post" action="{% url 'post-bookmark' object.pk %}">
+        {% csrf_token %}
+        <button class="button {% if is_bookmarked %}button-saved{% else %}button-outline{% endif %}" type="submit">
+          {% if is_bookmarked %}✓ Saved{% else %}＋ Save for later{% endif %}
+        </button>
+      </form>
+    {% else %}
+      <a class="button button-outline" href="{% url 'login' %}?next={{ request.path|urlencode }}">Sign in to save</a>
+    {% endif %}
+    {% if user.is_authenticated and user != object.author %}
+      <form method="post" action="{% url 'author-follow' object.author.username %}">
+        {% csrf_token %}
+        <button class="button button-outline" type="submit">{% if is_following_author %}Following author{% else %}＋ Follow author{% endif %}</button>
+      </form>
+    {% endif %}
+    <button class="button button-outline share-button" type="button" data-share-url="{{ request.build_absolute_uri }}" data-share-title="{{ object.title }}">Share story <span aria-hidden="true">↗</span></button>
+    {% if object.author == user %}
+      <div class="owner-actions"><a class="text-button" href="{% url 'post-update' object.pk %}">Edit story</a><a class="text-button text-danger" href="{% url 'post-delete' object.pk %}">Delete</a></div>
+    {% endif %}
+  </div>
+
+  {% if object.is_published %}<section class="comments-section" id="comments">
+    <div class="section-heading comment-heading"><div><span class="eyebrow eyebrow-muted">Join the conversation</span><h2>Reader notes <span class="comment-count">{{ comment_count }}</span></h2></div></div>
+    {% if user.is_authenticated %}
+      <form class="comment-form" method="post" action="{% url 'post-comment' object.pk %}">
+        {% csrf_token %}
+        <label for="{{ comment_form.body.id_for_label }}">Add a thoughtful comment</label>
+        {{ comment_form.body }}
+        <div class="comment-form-footer"><span>Comments are reviewed before they appear.</span><button class="button button-primary button-small" type="submit">Submit comment</button></div>
+      </form>
+    {% else %}
+      <div class="comment-signin"><p>Have a thought to add? Join the conversation.</p><a class="button button-outline button-small" href="{% url 'login' %}?next={{ request.path|urlencode }}">Sign in to comment</a></div>
+    {% endif %}
+    <div class="comment-list">
+      {% for comment in object.approved_comments %}
+        <article class="comment">
+          <div class="comment-avatar">{{ comment.author.username|slice:":1"|upper }}</div>
+          <div class="comment-content"><div class="comment-meta"><strong>{{ comment.author.get_full_name|default:comment.author.username }}</strong><time datetime="{{ comment.created_at|date:'c' }}">{{ comment.created_at|date:"M j, Y" }}</time></div><p>{{ comment.body|linebreaksbr }}</p></div>
+        </article>
+      {% empty %}
+        {% if not own_pending_comments %}<p class="no-comments">No approved notes yet. Be the first to share a perspective.</p>{% endif %}
+      {% endfor %}
+    </div>
+    {% if own_pending_comments %}
+      <div class="pending-notes" aria-live="polite">
+        <h3>Your note is awaiting review</h3>
+        <p>Only you can see it until it is approved.</p>
+        {% for comment in own_pending_comments %}
+          <article class="comment pending-note">
+            <div class="comment-avatar">{{ comment.author.username|slice:":1"|upper }}</div>
+            <div class="comment-content"><div class="comment-meta"><strong>{{ comment.author.get_full_name|default:comment.author.username }}</strong><time datetime="{{ comment.created_at|date:'c' }}">{{ comment.created_at|date:"M j, Y" }}</time><span class="comment-status">Pending</span></div><p>{{ comment.body|linebreaksbr }}</p></div>
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+  {% endif %}
+</article>
+{% endblock %}

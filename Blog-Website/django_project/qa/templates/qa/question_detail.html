@@ -1,0 +1,50 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+{% block title %}{{ question.title }} — Fieldnotes{% endblock %}
+{% block meta_description %}{{ question.details|striptags|truncatechars:155 }}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'qa/css/qa.css' %}">{% endblock %}
+{% block content %}
+<article class="qa-shell qa-detail">
+  <a class="back-link" href="{% url 'qa:question-list' %}">← All questions</a>
+  <header class="qa-detail-heading">
+    <div class="qa-question-meta">
+      <span>Asked by {{ question.author.get_full_name|default:question.author.username }}</span>
+      <span>{{ question.created_at|date:"M j, Y" }}</span>
+      {% if question.is_closed %}<span class="qa-closed-label">Closed</span>{% endif %}
+    </div>
+    <h1>{{ question.title }}</h1>
+    <div class="qa-topic-list">
+      {% for topic in question.topics.all %}<span class="qa-topic">{{ topic.name }}</span>{% endfor %}
+    </div>
+  </header>
+  <div class="qa-question-details">{{ question.details|linebreaksbr }}</div>
+
+  <section class="qa-answers" id="answers">
+    <div class="section-heading">
+      <div><span class="eyebrow eyebrow-muted">Community knowledge</span><h2>Answers</h2></div>
+      <span class="section-count">{{ question.answers.count }}</span>
+    </div>
+    {% if question.is_closed %}
+      <p class="qa-notice">This question is closed and is no longer accepting answers.</p>
+    {% elif user.is_authenticated and user_answer %}
+      <p class="qa-notice">You’ve already answered this question.</p>
+    {% elif user.is_authenticated %}
+      <a class="button button-primary qa-answer-cta" href="{% url 'qa:answer-create' question.slug %}">Write an answer <span aria-hidden="true">→</span></a>
+    {% else %}
+      <a class="button button-primary qa-answer-cta" href="{% url 'login' %}?next={% url 'qa:answer-create' question.slug %}">Sign in to answer <span aria-hidden="true">→</span></a>
+    {% endif %}
+
+    {% for answer in question.answers.all %}
+      <article class="qa-answer-card">
+        <div class="qa-answer-meta">
+          <strong>{{ answer.author.get_full_name|default:answer.author.username }}</strong>
+          <time datetime="{{ answer.created_at|date:'c' }}">{{ answer.created_at|date:"M j, Y" }}</time>
+        </div>
+        <div class="qa-answer-body">{{ answer.body|linebreaksbr }}</div>
+      </article>
+    {% empty %}
+      <p class="qa-no-answers">No answers yet. Be the first to share what you know.</p>
+    {% endfor %}
+  </section>
+</article>
+{% endblock %}

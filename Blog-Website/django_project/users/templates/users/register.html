@@ -1,0 +1,21 @@
+{% extends 'blog/base.html' %}
+{% load crispy_forms_tags %}
+{% block title %}Join Fieldnotes{% endblock %}
+{% block content %}
+<section class="auth-shell">
+  <header><span class="eyebrow eyebrow-muted">A community of curious people</span><h1>Your ideas belong here.</h1><p>Create an account to publish stories and save the ones you love.</p></header>
+  <form method="post" class="auth-form">
+    {% csrf_token %}
+    {{ form.username|as_crispy_field }}
+    {{ form.email|as_crispy_field }}
+    <h2 class="profile-form-section-title">Writer profile details</h2>
+    <p class="profile-form-help">Optional context shown beneath your name when you publish. These details are self-reported, not independently verified.</p>
+    {{ form.specialization|as_crispy_field }}
+    {{ form.organization|as_crispy_field }}
+    {{ form.password1|as_crispy_field }}
+    {{ form.password2|as_crispy_field }}
+    <button class="button button-primary" type="submit">Create your account</button>
+  </form>
+  <p class="auth-switch">Already have an account? <a href="{% url 'login' %}">Sign in</a></p>
+</section>
+{% endblock %}

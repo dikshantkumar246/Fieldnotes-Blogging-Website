@@ -1,0 +1,11 @@
+{% extends 'blog/base.html' %}
+{% block title %}Signed out — Fieldnotes{% endblock %}
+{% block content %}
+<section class="status-card">
+  <span class="status-icon" aria-hidden="true">↗</span>
+  <span class="eyebrow eyebrow-muted">Until next time</span>
+  <h1>You’re signed out.</h1>
+  <p>Your stories will be right here when you’re ready to return.</p>
+  <a class="button button-primary" href="{% url 'login' %}">Sign in again</a>
+</section>
+{% endblock %}

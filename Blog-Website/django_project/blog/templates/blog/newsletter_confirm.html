@@ -1,0 +1,14 @@
+{% extends 'blog/base.html' %}
+{% block title %}{{ action_title }} — Fieldnotes{% endblock %}
+{% block content %}
+<section class="newsletter-status-page">
+  <span class="eyebrow eyebrow-muted">Fieldnotes newsletter</span>
+  <h1>{{ action_title }}</h1>
+  <p>{{ action_message }}</p>
+  <p class="newsletter-address">{{ subscription_email }}</p>
+  <form method="post">
+    {% csrf_token %}
+    <button class="button button-primary" type="submit">{{ action_label }}</button>
+  </form>
+</section>
+{% endblock %}

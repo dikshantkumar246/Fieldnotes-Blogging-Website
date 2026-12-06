@@ -1,0 +1,10 @@
+{% extends 'blog/base.html' %}
+{% block title %}{{ status_title }} — Fieldnotes{% endblock %}
+{% block content %}
+<section class="newsletter-status-page">
+  <span class="eyebrow eyebrow-muted">Fieldnotes newsletter</span>
+  <h1>{{ status_title }}</h1>
+  <p>{{ status_message }}</p>
+  <a class="button button-primary" href="{{ status_action_url }}">{{ status_action_label }}</a>
+</section>
+{% endblock %}

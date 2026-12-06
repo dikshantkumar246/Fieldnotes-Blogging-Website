@@ -1,0 +1,18 @@
+{% extends 'blog/base.html' %}
+{% block title %}{{ active_topic.name }} stories — Fieldnotes{% endblock %}
+{% block content %}
+<section class="collection-header">
+  <a class="back-link" href="{% url 'blog-home' %}">← All stories</a>
+  <span class="eyebrow eyebrow-muted">Explore a topic</span>
+  <h1 class="collection-title">{{ active_topic.name }}</h1>
+  <p>{{ page_obj.paginator.count }} stories from the community.</p>
+</section>
+{% if posts %}
+  <div class="story-grid story-grid-collection">
+    {% for post in posts %}{% include 'blog/includes/post_card.html' with post=post %}{% endfor %}
+  </div>
+  {% include 'blog/includes/pagination.html' %}
+{% else %}
+  <div class="empty-state"><h3>No stories in this topic yet</h3><p>Choose another topic or be the first to write about it.</p></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'blog/base.html' %}
+{% load crispy_forms_tags %}
+{% block title %}Your profile — Fieldnotes{% endblock %}
+{% block content %}
+<section class="profile-page">
+  <aside class="profile-summary">
+    <img src="{{ user.profile.image.url }}" alt="{{ user.username }}'s profile picture">
+    <h1>{{ user.get_full_name|default:user.username }}</h1>
+    {% if user.profile.specialization %}<span class="writer-specialty">{{ user.profile.specialization }}</span>{% endif %}
+    {% if user.profile.organization %}<p class="writer-organization">{{ user.profile.organization }}</p>{% endif %}
+    <p>{{ user.email }}</p>
+    <a class="text-button" href="{% url 'user-posts' user.username %}">View your stories →</a>
+  </aside>
+  <div class="profile-panel">
+    <span class="eyebrow eyebrow-muted">Your account</span>
+    <h2>Profile settings</h2>
+    <form method="post" enctype="multipart/form-data" class="profile-form">
+      {% csrf_token %}
+      {{ u_form|crispy }}
+      <h3 class="profile-form-section-title">Writer credentials</h3>
+      <p class="profile-form-help">Add context readers will see below your name. These details are self-reported and are not independently verified.</p>
+      {{ p_form|crispy }}
+      <button class="button button-primary" type="submit">Save changes</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

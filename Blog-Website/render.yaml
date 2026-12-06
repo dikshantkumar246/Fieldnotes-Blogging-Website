@@ -1,0 +1,33 @@
+databases:
+  - name: blog-db
+    databaseName: blog_website
+    user: blog_user
+    plan: basic-256mb
+    region: oregon
+
+services:
+  - type: web
+    name: blog-website
+    runtime: python
+    plan: starter
+    region: oregon
+    buildCommand: pip install -r requirements.txt && cd django_project && python manage.py collectstatic --no-input
+    startCommand: mkdir -p /var/data/media && cp -rn django_project/media/. /var/data/media/ && cd django_project && python manage.py migrate --noinput && gunicorn django_project.wsgi:application --bind 0.0.0.0:$PORT
+    healthCheckPath: /
+    disk:
+      name: blog-media
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.4
+      - key: DATABASE_URL
+        fromDatabase:
+          name: blog-db
+          property: connectionString
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: MEDIA_ROOT
+        value: /var/data/media
